@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sternenhand ✦ Deine Handlinien als Sternbild</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✋</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="starfield"></div>
+
+  <div class="wrap">
+    <header>
+      <h1 data-i18n="title">Sternenhand</h1>
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <!-- Start -->
+    <section class="screen active" id="screen-start">
+      <div class="moon-hand">🌙✋</div>
+      <p class="tagline" data-i18n="tagline">Deine Handlinien, geschrieben in Sternen</p>
+      <p class="intro" data-i18n="intro"></p>
+      <div class="btn-column">
+        <button class="btn" id="btn-camera" data-i18n="startCamera">📷 Kamera starten</button>
+        <button class="btn secondary" id="btn-upload" data-i18n="uploadPhoto">🖼️ Foto hochladen</button>
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <!-- Kamera -->
+    <section class="screen" id="screen-camera">
+      <div class="video-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <svg class="hand-guide" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <ellipse cx="50" cy="50" rx="40" ry="44"></ellipse>
+        </svg>
+      </div>
+      <p class="camera-hint" data-i18n="cameraHint"></p>
+      <button id="btn-capture" title="Auslösen">✋</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="btn-back" data-i18n="back">Zurück</button>
+        <button class="btn ghost" id="btn-flip" data-i18n="flipCamera">Kamera wechseln</button>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section class="screen" id="screen-result">
+      <p class="result-title" data-i18n="resultTitle">Dein Sternbild</p>
+      <h2 id="result-name"></h2>
+      <span id="result-score"></span>
+      <canvas id="result-canvas"></canvas>
+      <p id="result-meaning"></p>
+      <div class="btn-row">
+        <button class="btn ghost" id="btn-retry" data-i18n="retry">↺ Noch einmal</button>
+        <button class="btn" id="btn-download" data-i18n="download">⬇ Bild speichern</button>
+      </div>
+    </section>
+
+    <footer data-i18n="footer"></footer>
+  </div>
+
+  <!-- Hinweis-Toast -->
+  <div id="toast"></div>
+
+  <!-- Verarbeitungs-Overlay -->
+  <div id="processing">
+    <div class="spinner-star">✦</div>
+    <p id="processing-text"></p>
+  </div>
+
+  <script src="js/constellations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
